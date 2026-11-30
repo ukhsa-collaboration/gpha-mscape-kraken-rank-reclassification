@@ -80,6 +80,7 @@ def run_reclassification(
     analysis_fields_dict, exitcode = create_onyx_json(
         climb_id=sample_id,
         microbe=microbe,
+        methods=methods_dict,
         report=report,
         results=results,
         results_json=scylla_json,
