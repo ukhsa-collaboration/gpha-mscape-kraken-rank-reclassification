@@ -265,6 +265,26 @@ def create_aggregate(sample_id: str, report: str, database_path: str, out_dir: s
 
 ####
 
+def make_reclassification_methods_dict(methods_info: str) -> dict:
+    """Create dict of reclassification methods info from input
+    methods_info string.
+    Arguments:
+        methods_info -- Comma separated string of methods info
+                        in format 'kraken_db', 'kraken_params',
+                        'kraken_version'
+    Returns:
+        methods_dict -- Dictionary containing methods information
+    """
+    methods_list = methods_info.split(",")
+    methods_dict = {
+        "kraken_db": methods_list[0],
+        "kraken_params": methods_list[1],
+        "kraken_version": methods_list[2]
+    }
+
+    return methods_dict
+
+
 def create_analysis_fields(
     record_id: str,
     microbe: str,
