@@ -1,8 +1,34 @@
 # GPHA mSCAPE Kraken Rank Reclassification
 
-13.11.2026
+## Kraken reclassification - v1.0.2
+Updating code to be compatible with onyx and orange box requirements. Also
+some general chores and tidying such as ruff fixes and bumping python versions.
 
-Version: 1.0.1
+### Changed
+- Path to version in pyproject.toml
+- Updated pipeline metadata to be taken from package metadata for the codebase
+- Updated existing functions to add methods to onyx analysis object
+
+### Added
+- Project urls to pyproject.toml
+- Function to make methods dict containing kraken methods, params, and versions
+
+### Fixed
+- Updated codebase to return an exitcode of 1 if any invalid attributes in the
+  onyx analysis object. If all correct, an analysis json is made and exitcode
+  of 0 returned.
+- Applied pre-commit checks including ruff fixes to formatting in various files.
+
+### Removed
+- Removed unused functions in data_reformatting module
+
+### Security
+- Bumped python versions to 3.14 in pyproject.toml, Dockerfile, test-build.yml workflow
+- Bumped onyx analysis helper version in pyproject.toml to version using python 3.14
+---
+---
+
+## 13.11.2026 Version: 1.0.1
 
 About: takes in Kraken report (and reformated report) files and creates collapsible json files for mSCAPE:
 
