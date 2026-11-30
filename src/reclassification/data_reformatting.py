@@ -323,23 +323,6 @@ def create_analysis_fields(
     return onyx_analysis, exitcode
 
 
-def write_onxy_results_to_json(results_dict: dict, climb_id: str, microbe: str, results_dir: Path) -> Path:
-    """Write  results dictionary to json output file.
-    Arguments:
-        results_dict -- Dictionary containing results
-        climb_id -- CLIMB ID to use in file name
-        results_dir -- Directory to save results to
-    Returns:
-        os.path of saved json file
-    """
-    result_file = Path(results_dir) / f"{climb_id}.{microbe}_reclassification.analysis_fields.json"
-
-    with Path(result_file).open("w") as file:
-        json.dump(results_dict, file)
-
-    return result_file
-
-
 def make_pipeline_dict(pipeline_str: str) -> dict:
     """Create dict of pipeline info from input pipeline info string.
     Arguments:
