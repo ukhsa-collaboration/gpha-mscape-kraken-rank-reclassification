@@ -1,6 +1,6 @@
 # GPHA mSCAPE Kraken Rank Reclassification
 
-## Kraken reclassification - v1.0.2
+## 30.11.2026 - Kraken reclassification - v1.0.2
 Updating code to be compatible with onyx and orange box requirements. Also
 some general chores and tidying such as ruff fixes and bumping python versions.
 
