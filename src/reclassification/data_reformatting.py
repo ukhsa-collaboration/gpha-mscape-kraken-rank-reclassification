@@ -302,10 +302,7 @@ def create_analysis_fields(
         analysis_name=f"gpha-mscape-orangebox-{microbe}-reclassification",
         analysis_description=f"Kraken rerun with database designed for better representation of {microbe}",
     )
-    # onyx_analysis.add_package_metadata(package_name="")
-    onyx_analysis.pipeline_name = pipeline_info["name"]
-    onyx_analysis.pipeline_version = pipeline_info["version"]
-    onyx_analysis.pipeline_url = pipeline_info["homePage"]
+    onyx_analysis.add_package_metadata(package_name="detect_rank")
 
     methods_fail = onyx_analysis.add_methods(methods_dict=thresholds)
     results_fail = onyx_analysis.add_results(top_result=headline_result, results_dict=results)
