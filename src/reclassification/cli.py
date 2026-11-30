@@ -91,7 +91,7 @@ def run_reclassification(
 
         return exitcode
 
-    analysis_fields_dict.write_analysis_to_json(f"{out_dir}/{climb_id}.{microbe}_reclassification.analysis_fields.json")
+    analysis_fields_dict.write_analysis_to_json(f"{out_dir}/{sample_id}.{microbe}_reclassification.analysis_fields.json")
 
     return exitcode
 
