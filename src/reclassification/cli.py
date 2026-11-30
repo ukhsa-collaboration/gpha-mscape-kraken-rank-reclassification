@@ -76,7 +76,6 @@ def run_reclassification(
 
     analysis_fields_dict, exitcode = create_onyx_json(
         climb_id=sample_id,
-        run_id="",
         microbe=microbe,
         report=report,
         results=results,
