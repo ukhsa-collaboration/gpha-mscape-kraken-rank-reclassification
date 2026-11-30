@@ -288,7 +288,7 @@ def make_reclassification_methods_dict(methods_info: str) -> dict:
 def create_analysis_fields(
     record_id: str,
     microbe: str,
-    thresholds: dict,
+    kraken_methods: dict,
     results: dict,  # Optional, needs to be a dictionary
     server: str,
     headline_result: str,  # Required
@@ -298,7 +298,8 @@ def create_analysis_fields(
     QC metrics.
     Arguments:
         record_id -- Climb ID for sample
-        thresholds -- thresholfs used in classification
+        microbe -- Organism for reclassification
+        kraken_methods -- methods used in kraken reclassification
         headline_result -- Short description of main result/virus presence TRUE or FALSE
         results -- Dictionary containing virus reclassification results
         server -- Server code is running on, one of "mscape" or "synthscape"
@@ -315,7 +316,9 @@ def create_analysis_fields(
     )
     onyx_analysis.add_package_metadata(package_name="detect_rank")
 
-    methods_fail = onyx_analysis.add_methods(methods_dict=thresholds)
+    methods_fail = onyx_analysis.add_methods(
+        methods_dict = {"kraken_settings": kraken_methods}
+    )
     results_fail = onyx_analysis.add_results(top_result=headline_result, results_dict=results)
     onyx_analysis.add_server_records(sample_id=record_id, server_name=server)
     # output_fail = onyx_analysis.add_output_location(result_folder)
@@ -334,6 +337,7 @@ def create_analysis_fields(
 def create_onyx_json(
     climb_id: str,
     microbe: str,
+    methods: str,
     report: str,
     results: str,
     results_json: str,
@@ -350,7 +354,7 @@ def create_onyx_json(
     analysis_fields_dict, exitcode = create_analysis_fields(
         record_id=climb_id,
         microbe=microbe,
-        thresholds="",
+        kraken_methods=methods,
         results=results_json,  # Optional, needs to be a dictionary
         server=server,
         headline_result=results_json_summary,  # Required
