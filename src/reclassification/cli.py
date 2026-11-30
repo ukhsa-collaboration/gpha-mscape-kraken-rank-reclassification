@@ -5,7 +5,12 @@ from pathlib import Path
 import typer
 from taxaplease.taxaplease import TaxaPlease
 
-from reclassification.data_reformatting import create_aggregate, create_onyx_json, run_detection, make_reclassification_methods_dict
+from reclassification.data_reformatting import (
+    create_aggregate,
+    create_onyx_json,
+    make_reclassification_methods_dict,
+    run_detection,
+)
 
 app = typer.Typer(name="Kraken2 reclassification", help="Kraken2 output creation of json files")
 
@@ -48,9 +53,12 @@ def run_reclassification(
     tp_database: str = typer.Option(..., help="Path to the TaxaPlease database", exists=True),
     ncbi_database: str = typer.Option(..., help="Path to the NCBI taxonomy directory.", exists=True),
     out_dir: str = typer.Option(..., help="Path to the output directory", exists=False),
-    methods_info: str = typer.Option(..., help="Comma separated str of methods info in format: 'kraken_db', 'kraken_params', 'kraken_version'", exists=True),
+    methods_info: str = typer.Option(
+        ...,
+        help="Comma separated str of methods info in format: 'kraken_db', 'kraken_params', 'kraken_version'",
+        exists=True,
+    ),
 ):
-
     Path(out_dir).mkdir(parents=True, exist_ok=True)
     log_file = Path(f"{out_dir}/{sample_id}_{microbe}_reclassification_log.txt")
     set_up_logger(log_file)
@@ -94,7 +102,9 @@ def run_reclassification(
 
         return exitcode
 
-    analysis_fields_dict.write_analysis_to_json(f"{out_dir}/{sample_id}.{microbe}_reclassification.analysis_fields.json")
+    analysis_fields_dict.write_analysis_to_json(
+        f"{out_dir}/{sample_id}.{microbe}_reclassification.analysis_fields.json"
+    )
 
     return exitcode
 

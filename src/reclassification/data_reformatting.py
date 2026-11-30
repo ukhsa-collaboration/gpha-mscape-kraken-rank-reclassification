@@ -221,7 +221,6 @@ def yield_entries(entries, total, indent=0):
 
 
 def create_aggregate(sample_id: str, report: str, database_path: str, out_dir: str):
-
     reformed_kraken, taxa, lineages = reformat_kraken_report(
         sample_id=sample_id, kraken_report=report, database_path=database_path, out_dir=out_dir
     )
@@ -265,6 +264,7 @@ def create_aggregate(sample_id: str, report: str, database_path: str, out_dir: s
 
 ####
 
+
 def make_reclassification_methods_dict(methods_info: str) -> dict:
     """Create dict of reclassification methods info from input
     methods_info string.
@@ -276,11 +276,7 @@ def make_reclassification_methods_dict(methods_info: str) -> dict:
         methods_dict -- Dictionary containing methods information
     """
     methods_list = methods_info.split(",")
-    methods_dict = {
-        "kraken_db": methods_list[0],
-        "kraken_params": methods_list[1],
-        "kraken_version": methods_list[2]
-    }
+    methods_dict = {"kraken_db": methods_list[0], "kraken_params": methods_list[1], "kraken_version": methods_list[2]}
 
     return methods_dict
 
@@ -308,7 +304,7 @@ def create_analysis_fields(
         exitcode -- Exit code for checks - will be 0 if all checks passed, 1 if any checks failed
     """
     from onyx_analysis_helper import onyx_analysis_helper_functions as oa  # type: ignore
-    
+
     onyx_analysis = oa.OnyxAnalysis()
     onyx_analysis.add_analysis_details(
         analysis_name=f"gpha-mscape-orangebox-{microbe}-reclassification",
@@ -316,9 +312,7 @@ def create_analysis_fields(
     )
     onyx_analysis.add_package_metadata(package_name="detect_rank")
 
-    methods_fail = onyx_analysis.add_methods(
-        methods_dict = {"kraken_settings": kraken_methods}
-    )
+    methods_fail = onyx_analysis.add_methods(methods_dict={"kraken_settings": kraken_methods})
     results_fail = onyx_analysis.add_results(top_result=headline_result, results_dict=results)
     onyx_analysis.add_server_records(sample_id=record_id, server_name=server)
     onyx_analysis.outputs = "No s3 outputs"  # ty:ignore[invalid-assignment]
