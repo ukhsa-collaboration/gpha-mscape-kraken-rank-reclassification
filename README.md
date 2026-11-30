@@ -40,7 +40,7 @@
 ## Requirements
 >
 > [!Warning]
-> TaxaPlease database  
+> TaxaPlease database
 >
 > - To acquire the TaxaPlease database, run the install and the default database is located
 >
@@ -50,12 +50,12 @@
 >
 > - For more information on using custom databases with TaxaPlease refer to https://ukhsa-collaboration.github.io/gpha-mscape-taxaplease/build/html/user_guide.html#using-a-local-dump-of-the-ncbi-taxonomy-database
 >
-> NCBI taxonkit database  
+> NCBI taxonkit database
 >
 > - To download the NCBI taxonkit dataset, Run: (taken from https://bioinf.shenwei.me/taxonkit/)
 >
 > ```bash
-> wget -c https://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz 
+> wget -c https://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz
 > tar -zxvf taxdump.tar.gz
 >
 > mkdir -p $HOME/.taxonkit
