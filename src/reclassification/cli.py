@@ -48,6 +48,7 @@ def run_reclassification(
     tp_database: str = typer.Option(..., help="Path to the TaxaPlease database", exists=True),
     ncbi_database: str = typer.Option(..., help="Path to the NCBI taxonomy directory.", exists=True),
     out_dir: str = typer.Option(..., help="Path to the output directory", exists=False),
+    methods_info: str = typer.Option(..., help="Comma separated str of methods info in format: 'kraken_db', 'kraken_params', 'kraken_version'", exists=True),
 ):
 
     Path(out_dir).mkdir(parents=True, exist_ok=True)
