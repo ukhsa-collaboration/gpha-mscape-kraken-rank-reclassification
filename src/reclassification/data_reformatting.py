@@ -265,13 +265,6 @@ def create_aggregate(sample_id: str, report: str, database_path: str, out_dir: s
 
 ####
 
-
-def get_id_names(in_path: str) -> [str, str]:
-    climb_id = in_path.split("_")[0]
-    run_id = in_path.split("_")[1]
-    return climb_id, run_id
-
-
 def create_analysis_fields(
     record_id: str,
     microbe: str,
@@ -320,7 +313,6 @@ def create_analysis_fields(
 
 def create_onyx_json(
     climb_id: str,
-    run_id: str,
     microbe: str,
     report: str,
     results: str,
