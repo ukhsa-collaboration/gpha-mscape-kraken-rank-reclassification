@@ -44,7 +44,6 @@ def run_reclassification(
     report: str = typer.Option(..., help="Path to Kraken2 reports file", exists=True),
     results: str = typer.Option(..., help="Path to Kraken2 results file", exists=True),
     microbe: str = typer.Option(..., help="Microbe to search for", exists=True, callback=normalize_choice),
-    pipeline_info: tuple[str, str, str] | None = typer.Option(None),
     server: Server = Server.DEVSCAPE,
     tp_database: str = typer.Option(..., help="Path to the TaxaPlease database", exists=True),
     ncbi_database: str = typer.Option(..., help="Path to the NCBI taxonomy directory.", exists=True),
@@ -83,7 +82,6 @@ def run_reclassification(
         results=results,
         results_json=scylla_json,
         results_json_summary=detection_json,
-        pipeline_info=pipeline_info,
         server=server,
         out_dir=out_dir,
     )

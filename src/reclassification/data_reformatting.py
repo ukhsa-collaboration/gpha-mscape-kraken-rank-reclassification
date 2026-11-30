@@ -276,7 +276,6 @@ def create_analysis_fields(
     record_id: str,
     microbe: str,
     thresholds: dict,
-    pipeline_info: dict,
     results: dict,  # Optional, needs to be a dictionary
     server: str,
     headline_result: str,  # Required
@@ -287,7 +286,6 @@ def create_analysis_fields(
     Arguments:
         record_id -- Climb ID for sample
         thresholds -- thresholfs used in classification
-        pipeline_info -- dictionary containing Name, Version and WebURL
         headline_result -- Short description of main result/virus presence TRUE or FALSE
         results -- Dictionary containing virus reclassification results
         server -- Server code is running on, one of "mscape" or "synthscape"
@@ -320,38 +318,6 @@ def create_analysis_fields(
     return onyx_analysis, exitcode
 
 
-def make_pipeline_dict(pipeline_str: str) -> dict:
-    """Create dict of pipeline info from input pipeline info string.
-    Arguments:
-        pipeline_str -- Comma separated string of pipeline info in format
-                        'pipeline_name,pipeline_version,pipeline_homepage'
-    Returns:
-        pipeline_dict -- Dictionary containing pipeline information
-    """
-
-    # pipeline_list = pipeline_str.split(",")
-    pipeline_dict = {
-        "name": pipeline_str[0],
-        "version": pipeline_str[1],
-        "homePage": pipeline_str[2],
-    }
-
-    return pipeline_dict
-
-def sort_pipeline_info(pipeline_info: str, microbe: str) -> dict:
-    try:
-        pipeline_info_list = pipeline_info.split(",")
-        pipeline_info_dict = {
-            pipeline_info_list[0].split(":")[0]: pipeline_info_list[0].split(":")[1],  # Name
-            pipeline_info_list[1].split(":")[0]: pipeline_info_list[1].split(":")[1],  # Version
-            pipeline_info_list[2].split(":")[0]: ":".join(pipeline_info_list[2].split(":")[1:]),  # WebURL
-        }
-    except IndexError:
-        print("incorrect pipeline info, list index out of range")
-        pipeline_info_dict = {"name": f"{microbe}_reclassification", "version": "n/a", "homePage": "n/a"}
-    return pipeline_info_dict
-
-
 def create_onyx_json(
     climb_id: str,
     run_id: str,
@@ -360,7 +326,6 @@ def create_onyx_json(
     results: str,
     results_json: str,
     results_json_summary: str,
-    pipeline_info: str,
     server: str,
     out_dir: str,
 ):
@@ -370,13 +335,10 @@ def create_onyx_json(
     with Path(results_json_summary).open() as json_file:
         results_json_summary = json.load(json_file)
 
-    pipeline_info_dict = make_pipeline_dict(pipeline_str=pipeline_info) #sort_pipeline_info(pipeline_info=pipeline_info, microbe=microbe)
-
     analysis_fields_dict, exitcode = create_analysis_fields(
         record_id=climb_id,
         microbe=microbe,
         thresholds="",
-        pipeline_info=pipeline_info_dict,
         results=results_json,  # Optional, needs to be a dictionary
         server=server,
         headline_result=results_json_summary,  # Required
