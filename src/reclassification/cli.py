@@ -51,7 +51,7 @@ def run_reclassification(
 ):
 
     Path(out_dir).mkdir(parents=True, exist_ok=True)
-    log_file = Path(f"{out_dir}/logfile.txt")
+    log_file = Path(f"{out_dir}/{sample_id}_{microbe}_reclassification_log.txt")
     set_up_logger(log_file)
 
     taxaPlease = TaxaPlease(database=tp_database)
