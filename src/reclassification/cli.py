@@ -75,7 +75,7 @@ def run_reclassification(
         out_dir=out_dir,
     )
 
-    create_onyx_json(
+    analysis_fields_dict, exitcode = create_onyx_json(
         climb_id=sample_id,
         run_id="",
         microbe=microbe,
@@ -87,6 +87,15 @@ def run_reclassification(
         server=server,
         out_dir=out_dir,
     )
+
+    if exitcode == 1:
+        logging.error("Invalid attribute in analysis fields, check logs for details")
+
+        return exitcode
+
+    analysis_fields_dict.write_analysis_to_json(f"{out_dir}/{climb_id}.{microbe}_reclassification.analysis_fields.json")
+
+    return exitcode
 
 
 def validate_microbe(microbe: str, taxaPlease):

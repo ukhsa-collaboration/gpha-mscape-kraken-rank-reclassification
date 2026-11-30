@@ -402,4 +402,4 @@ def create_onyx_json(
         headline_result=results_json_summary,  # Required
         result_folder="",
     )
-    analysis_fields_dict.write_analysis_to_json(f"{out_dir}/{climb_id}.{microbe}_reclassification.analysis_fields.json")
+    return analysis_fields_dict, exitcode
