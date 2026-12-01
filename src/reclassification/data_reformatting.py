@@ -61,7 +61,6 @@ def create_json(sample_id: str, rank: str, df_genus: pd.DataFrame, df_species: p
 
 
 def run_detection(sample_id: str, report_path: str, database_path: str, microbe: str, out_dir: str, tp_func):
-    print("running")
     df = load_report(report_path=report_path)
 
     df_genus_level_detection = search_rank(df=df, rank="Genus")
