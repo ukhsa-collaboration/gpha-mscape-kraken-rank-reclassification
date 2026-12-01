@@ -8,6 +8,7 @@ some general chores and tidying such as ruff fixes and bumping python versions.
 - Path to version in pyproject.toml
 - Updated pipeline metadata to be taken from package metadata for the codebase
 - Updated existing functions to add methods to onyx analysis object
+- Updated PR template to new version.
 
 ### Added
 - Project urls to pyproject.toml
