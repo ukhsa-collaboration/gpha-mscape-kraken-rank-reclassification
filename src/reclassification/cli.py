@@ -26,6 +26,15 @@ class Server(StrEnum):
     SYNTHSCAPE = "synthscape"
 
 
+def check_server(server):
+    if server is None:
+        typer.echo("Please specify --server")
+        typer.echo(
+            f"Valid values: {', '.join(s.value for s in Server)}"
+        )
+        raise typer.Exit(code=1)
+
+
 # Logger set up
 def set_up_logger(stdout_file):
     """Example logger set up which can be amended as required. In this example,
@@ -51,7 +60,6 @@ def run_reclassification(
     report: str = typer.Option(..., help="Path to Kraken2 reports file", exists=True),
     results: str = typer.Option(..., help="Path to Kraken2 results file", exists=True),
     microbe: str = typer.Option(..., help="Microbe to search for", exists=True, callback=normalize_choice),
-    # server: Server = Server,
     tp_database: str = typer.Option(..., help="Path to the TaxaPlease database", exists=True),
     ncbi_database: str = typer.Option(..., help="Path to the NCBI taxonomy directory.", exists=True),
     out_dir: str = typer.Option(..., help="Path to the output directory", exists=False),
@@ -60,7 +68,9 @@ def run_reclassification(
         help="Comma separated str of methods info in format: 'kraken_db', 'kraken_params', 'kraken_version'",
         exists=True,
     ),
-):
+):  
+    check_server(server)
+    
     Path(out_dir).mkdir(parents=True, exist_ok=True)
     log_file = Path(f"{out_dir}/{sample_id}_{microbe}_reclassification_log.txt")
     set_up_logger(log_file)
