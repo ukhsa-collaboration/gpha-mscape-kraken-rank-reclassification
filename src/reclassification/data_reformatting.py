@@ -275,9 +275,18 @@ def make_reclassification_methods_dict(methods_info: str) -> dict:
         methods_dict -- Dictionary containing methods information
     """
     methods_list = methods_info.split(",")
-    methods_dict = {"kraken_db": methods_list[0], "kraken_params": methods_list[1], "kraken_version": methods_list[2]}
+    if len(methods_list) == 3:
+        methods_dict = {
+            "kraken_db": methods_list[0],
+            "kraken_params": methods_list[1],
+            "kraken_version": methods_list[2],
+        }
+        exitcode = 0
+    else:
+        methods_dict = None
+        exitcode = 1
 
-    return methods_dict
+    return methods_dict, exitcode
 
 
 def create_analysis_fields(

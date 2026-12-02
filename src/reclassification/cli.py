@@ -63,6 +63,12 @@ def run_reclassification(
     log_file = Path(f"{out_dir}/{sample_id}_{microbe}_reclassification_log.txt")
     set_up_logger(log_file)
 
+    # Convert methods into dict format and check format is correct
+    methods_dict, exitcode = make_reclassification_methods_dict(methods_info)
+    if exitcode == 1:
+        logging.error("Incorrect number of items provided from command line in methods information.")
+        return exitcode
+
     taxaPlease = TaxaPlease(database=tp_database)
 
     microbe_choices, tp_func = validate_microbe(microbe=microbe, taxaPlease=taxaPlease)
@@ -82,8 +88,6 @@ def run_reclassification(
         database_path=ncbi_database,
         out_dir=out_dir,
     )
-
-    methods_dict = make_reclassification_methods_dict(methods_info)
 
     analysis_fields_dict, exitcode = create_onyx_json(
         climb_id=sample_id,
