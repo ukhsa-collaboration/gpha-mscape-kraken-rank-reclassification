@@ -61,7 +61,6 @@ def create_json(sample_id: str, rank: str, df_genus: pd.DataFrame, df_species: p
 
 
 def run_detection(sample_id: str, report_path: str, database_path: str, microbe: str, out_dir: str, tp_func):
-    print("running")
     df = load_report(report_path=report_path)
 
     df_genus_level_detection = search_rank(df=df, rank="Genus")
@@ -221,7 +220,6 @@ def yield_entries(entries, total, indent=0):
 
 
 def create_aggregate(sample_id: str, report: str, database_path: str, out_dir: str):
-
     reformed_kraken, taxa, lineages = reformat_kraken_report(
         sample_id=sample_id, kraken_report=report, database_path=database_path, out_dir=out_dir
     )
@@ -266,17 +264,35 @@ def create_aggregate(sample_id: str, report: str, database_path: str, out_dir: s
 ####
 
 
-def get_id_names(in_path: str) -> [str, str]:
-    climb_id = in_path.split("_")[0]
-    run_id = in_path.split("_")[1]
-    return climb_id, run_id
+def make_reclassification_methods_dict(methods_info: str) -> dict:
+    """Create dict of reclassification methods info from input
+    methods_info string.
+    Arguments:
+        methods_info -- Comma separated string of methods info
+                        in format 'kraken_db', 'kraken_params',
+                        'kraken_version'
+    Returns:
+        methods_dict -- Dictionary containing methods information
+    """
+    methods_list = methods_info.split(",")
+    if len(methods_list) == 3:
+        methods_dict = {
+            "kraken_database_version": methods_list[0],
+            "kraken_arguments": methods_list[1],
+            "kraken_version": methods_list[2],
+        }
+        exitcode = 0
+    else:
+        methods_dict = None
+        exitcode = 1
+
+    return methods_dict, exitcode
 
 
 def create_analysis_fields(
     record_id: str,
     microbe: str,
-    thresholds: dict,
-    pipeline_info: dict,
+    kraken_methods: dict,
     results: dict,  # Optional, needs to be a dictionary
     server: str,
     headline_result: str,  # Required
@@ -286,8 +302,8 @@ def create_analysis_fields(
     QC metrics.
     Arguments:
         record_id -- Climb ID for sample
-        thresholds -- thresholfs used in classification
-        pipeline_info -- dictionary containing Name, Version and WebURL
+        microbe -- Organism for reclassification
+        kraken_methods -- methods used in kraken reclassification
         headline_result -- Short description of main result/virus presence TRUE or FALSE
         results -- Dictionary containing virus reclassification results
         server -- Server code is running on, one of "mscape" or "synthscape"
@@ -296,24 +312,20 @@ def create_analysis_fields(
         exitcode -- Exit code for checks - will be 0 if all checks passed, 1 if any checks failed
     """
     from onyx_analysis_helper import onyx_analysis_helper_functions as oa  # type: ignore
-    
+
     onyx_analysis = oa.OnyxAnalysis()
     onyx_analysis.add_analysis_details(
         analysis_name=f"gpha-mscape-orangebox-{microbe}-reclassification",
         analysis_description=f"Kraken rerun with database designed for better representation of {microbe}",
     )
-    # onyx_analysis.add_package_metadata(package_name="")
-    onyx_analysis.pipeline_name = pipeline_info["name"]
-    onyx_analysis.pipeline_version = pipeline_info["version"]
-    onyx_analysis.pipeline_url = pipeline_info["homePage"]
+    onyx_analysis.add_package_metadata(package_name="detect_rank")
 
-    methods_fail = onyx_analysis.add_methods(methods_dict=thresholds)
+    methods_fail = onyx_analysis.add_methods(methods_dict={"kraken_settings": kraken_methods})
     results_fail = onyx_analysis.add_results(top_result=headline_result, results_dict=results)
     onyx_analysis.add_server_records(sample_id=record_id, server_name=server)
-    # output_fail = onyx_analysis.add_output_location(result_folder)
+    onyx_analysis.outputs = "No s3 outputs"  # ty:ignore[invalid-assignment]
     required_field_fail, attribute_fail = onyx_analysis.check_analysis_object(publish_analysis=False)
 
-    # add in output fail to line below
     if any([methods_fail, results_fail, required_field_fail, attribute_fail]):
         logging.error("Incorrect attribute in analysis object, check logs for details")
         exitcode = 1
@@ -323,64 +335,14 @@ def create_analysis_fields(
     return onyx_analysis, exitcode
 
 
-def write_onxy_results_to_json(results_dict: dict, climb_id: str, microbe: str, results_dir: Path) -> Path:
-    """Write  results dictionary to json output file.
-    Arguments:
-        results_dict -- Dictionary containing results
-        climb_id -- CLIMB ID to use in file name
-        results_dir -- Directory to save results to
-    Returns:
-        os.path of saved json file
-    """
-    result_file = Path(results_dir) / f"{climb_id}.{microbe}_reclassification.analysis_fields.json"
-
-    with Path(result_file).open("w") as file:
-        json.dump(results_dict, file)
-
-    return result_file
-
-
-def make_pipeline_dict(pipeline_str: str) -> dict:
-    """Create dict of pipeline info from input pipeline info string.
-    Arguments:
-        pipeline_str -- Comma separated string of pipeline info in format
-                        'pipeline_name,pipeline_version,pipeline_homepage'
-    Returns:
-        pipeline_dict -- Dictionary containing pipeline information
-    """
-
-    # pipeline_list = pipeline_str.split(",")
-    pipeline_dict = {
-        "name": pipeline_str[0],
-        "version": pipeline_str[1],
-        "homePage": pipeline_str[2],
-    }
-
-    return pipeline_dict
-
-def sort_pipeline_info(pipeline_info: str, microbe: str) -> dict:
-    try:
-        pipeline_info_list = pipeline_info.split(",")
-        pipeline_info_dict = {
-            pipeline_info_list[0].split(":")[0]: pipeline_info_list[0].split(":")[1],  # Name
-            pipeline_info_list[1].split(":")[0]: pipeline_info_list[1].split(":")[1],  # Version
-            pipeline_info_list[2].split(":")[0]: ":".join(pipeline_info_list[2].split(":")[1:]),  # WebURL
-        }
-    except IndexError:
-        print("incorrect pipeline info, list index out of range")
-        pipeline_info_dict = {"name": f"{microbe}_reclassification", "version": "n/a", "homePage": "n/a"}
-    return pipeline_info_dict
-
-
 def create_onyx_json(
     climb_id: str,
-    run_id: str,
     microbe: str,
+    methods: str,
     report: str,
     results: str,
     results_json: str,
     results_json_summary: str,
-    pipeline_info: str,
     server: str,
     out_dir: str,
 ):
@@ -390,16 +352,13 @@ def create_onyx_json(
     with Path(results_json_summary).open() as json_file:
         results_json_summary = json.load(json_file)
 
-    pipeline_info_dict = make_pipeline_dict(pipeline_str=pipeline_info) #sort_pipeline_info(pipeline_info=pipeline_info, microbe=microbe)
-
     analysis_fields_dict, exitcode = create_analysis_fields(
         record_id=climb_id,
         microbe=microbe,
-        thresholds="",
-        pipeline_info=pipeline_info_dict,
+        kraken_methods=methods,
         results=results_json,  # Optional, needs to be a dictionary
         server=server,
         headline_result=results_json_summary,  # Required
         result_folder="",
     )
-    analysis_fields_dict.write_analysis_to_json(f"{out_dir}/{climb_id}.{microbe}_reclassification.analysis_fields.json")
+    return analysis_fields_dict, exitcode

@@ -5,7 +5,12 @@ from pathlib import Path
 import typer
 from taxaplease.taxaplease import TaxaPlease
 
-from reclassification.data_reformatting import create_aggregate, create_onyx_json, run_detection
+from reclassification.data_reformatting import (
+    create_aggregate,
+    create_onyx_json,
+    make_reclassification_methods_dict,
+    run_detection,
+)
 
 app = typer.Typer(name="Kraken2 reclassification", help="Kraken2 output creation of json files")
 
@@ -44,17 +49,25 @@ def run_reclassification(
     report: str = typer.Option(..., help="Path to Kraken2 reports file", exists=True),
     results: str = typer.Option(..., help="Path to Kraken2 results file", exists=True),
     microbe: str = typer.Option(..., help="Microbe to search for", exists=True, callback=normalize_choice),
-    #pipeline_info: str = typer.Option(..., help="Comma separated str in format: 'pipeline name, version, homepage'", exists=True),
-    pipeline_info: tuple[str, str, str] | None = typer.Option(None),
     server: Server = Server.DEVSCAPE,
     tp_database: str = typer.Option(..., help="Path to the TaxaPlease database", exists=True),
     ncbi_database: str = typer.Option(..., help="Path to the NCBI taxonomy directory.", exists=True),
     out_dir: str = typer.Option(..., help="Path to the output directory", exists=False),
+    methods_info: str = typer.Option(
+        ...,
+        help="Comma separated str of methods info in format: 'kraken_db', 'kraken_params', 'kraken_version'",
+        exists=True,
+    ),
 ):
-
     Path(out_dir).mkdir(parents=True, exist_ok=True)
-    log_file = Path(f"{out_dir}/logfile.txt")
+    log_file = Path(f"{out_dir}/{sample_id}_{microbe}_reclassification_log.txt")
     set_up_logger(log_file)
+
+    # Convert methods into dict format and check format is correct
+    methods_dict, exitcode = make_reclassification_methods_dict(methods_info)
+    if exitcode == 1:
+        logging.error("Incorrect number of items provided from command line in methods information.")
+        return exitcode
 
     taxaPlease = TaxaPlease(database=tp_database)
 
@@ -76,18 +89,28 @@ def run_reclassification(
         out_dir=out_dir,
     )
 
-    create_onyx_json(
+    analysis_fields_dict, exitcode = create_onyx_json(
         climb_id=sample_id,
-        run_id="",
         microbe=microbe,
+        methods=methods_dict,
         report=report,
         results=results,
         results_json=scylla_json,
         results_json_summary=detection_json,
-        pipeline_info=pipeline_info,
         server=server,
         out_dir=out_dir,
     )
+
+    if exitcode == 1:
+        logging.error("Invalid attribute in analysis fields, check logs for details")
+
+        return exitcode
+
+    analysis_fields_dict.write_analysis_to_json(
+        f"{out_dir}/{sample_id}.{microbe}_reclassification.analysis_fields.json"
+    )
+
+    return exitcode
 
 
 def validate_microbe(microbe: str, taxaPlease):
