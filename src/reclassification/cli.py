@@ -29,9 +29,7 @@ class Server(StrEnum):
 def check_server(server):
     if server is None:
         typer.echo("Please specify --server")
-        typer.echo(
-            f"Valid values: {', '.join(s.value for s in Server)}"
-        )
+        typer.echo(f"Valid values: {', '.join(s.value for s in Server)}")
         raise typer.Exit(code=1)
 
 
@@ -55,7 +53,13 @@ def set_up_logger(stdout_file):
 
 @app.command("run-reclassification")
 def run_reclassification(
-    server: Annotated[Server,typer.Option("--server", help=f"Server ({', '.join(s.value for s in Server)})",),],
+    server: Annotated[
+        Server,
+        typer.Option(
+            "--server",
+            help=f"Server ({', '.join(s.value for s in Server)})",
+        ),
+    ],
     sample_id: str = typer.Option(..., help="Sequence sample ID", exists=True),
     report: str = typer.Option(..., help="Path to Kraken2 reports file", exists=True),
     results: str = typer.Option(..., help="Path to Kraken2 results file", exists=True),
@@ -68,9 +72,9 @@ def run_reclassification(
         help="Comma separated str of methods info in format: 'kraken_db', 'kraken_params', 'kraken_version'",
         exists=True,
     ),
-):  
+):
     check_server(server)
-    
+
     Path(out_dir).mkdir(parents=True, exist_ok=True)
     log_file = Path(f"{out_dir}/{sample_id}_{microbe}_reclassification_log.txt")
     set_up_logger(log_file)
