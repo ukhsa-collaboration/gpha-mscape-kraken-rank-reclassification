@@ -1,6 +1,7 @@
 import logging
 from enum import StrEnum
 from pathlib import Path
+from typing import Annotated
 
 import typer
 from taxaplease.taxaplease import TaxaPlease
@@ -45,11 +46,12 @@ def set_up_logger(stdout_file):
 
 @app.command("run-reclassification")
 def run_reclassification(
+    server: Annotated[Server, typer.Option("--server")],
     sample_id: str = typer.Option(..., help="Sequence sample ID", exists=True),
     report: str = typer.Option(..., help="Path to Kraken2 reports file", exists=True),
     results: str = typer.Option(..., help="Path to Kraken2 results file", exists=True),
     microbe: str = typer.Option(..., help="Microbe to search for", exists=True, callback=normalize_choice),
-    server: Server = Server,
+    # server: Server = Server,
     tp_database: str = typer.Option(..., help="Path to the TaxaPlease database", exists=True),
     ncbi_database: str = typer.Option(..., help="Path to the NCBI taxonomy directory.", exists=True),
     out_dir: str = typer.Option(..., help="Path to the output directory", exists=False),
