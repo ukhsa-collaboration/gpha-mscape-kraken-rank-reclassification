@@ -277,8 +277,8 @@ def make_reclassification_methods_dict(methods_info: str) -> dict:
     methods_list = methods_info.split(",")
     if len(methods_list) == 3:
         methods_dict = {
-            "kraken_db": methods_list[0],
-            "kraken_params": methods_list[1],
+            "kraken_database_version": methods_list[0],
+            "kraken_arguments": methods_list[1],
             "kraken_version": methods_list[2],
         }
         exitcode = 0
