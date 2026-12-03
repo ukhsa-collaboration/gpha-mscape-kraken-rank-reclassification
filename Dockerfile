@@ -1,7 +1,7 @@
 FROM condaforge/miniforge3
 
-RUN conda config --add channels bioconda nodefaults && \
-    conda config --add channels conda-forge nodefaults && \
+RUN conda config --add channels bioconda && \
+    conda config --add channels conda-forge && \
     conda install python>=3.14.10 taxonkit
 
 ADD . /app
