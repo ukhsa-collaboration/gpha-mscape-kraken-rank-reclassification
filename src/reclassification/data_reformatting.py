@@ -274,11 +274,13 @@ def make_reclassification_methods_dict(methods_info: str) -> dict:
         methods_dict -- Dictionary containing methods information
     """
     methods_list = methods_info.split(",")
-    if len(methods_list) == 3:
+    if len(methods_list) == 5:
         methods_dict = {
-            "kraken_database_version": methods_list[0],
-            "kraken_arguments": methods_list[1],
-            "kraken_version": methods_list[2],
+            "kraken_version": methods_list[0],
+            "kraken_confidence": methods_list[1],
+            "kraken_database": methods_list[2],
+            "ncbi_taxonomy_files": methods_list[3],
+            "taxaplease_database": methods_list[4],
         }
         exitcode = 0
     else:
