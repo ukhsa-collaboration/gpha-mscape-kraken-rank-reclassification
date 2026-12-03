@@ -47,7 +47,6 @@ def check_presence(df: pd.DataFrame):
 
 def create_json(sample_id: str, rank: str, df_genus: pd.DataFrame, df_species: pd.DataFrame, out_dir: str):
     json_setup = {
-        "climb_id": sample_id,
         f"{rank.lower()}_presence_genus": check_presence(df_genus),
         f"{rank.lower()}_presence_species": check_presence(df_species),
         "genus": ", ".join(df_genus["name"].str.strip()),
