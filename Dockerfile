@@ -1,4 +1,9 @@
-FROM python:3.14
+FROM anaconda/miniconda:latest
+
+RUN conda config --add channels bioconda && \
+    conda config --add channels conda-forge && \
+    conda config --set channel_priority strict && \
+    conda install python>=3.14.10 taxonkit
 
 ADD . /app
 WORKDIR /app
