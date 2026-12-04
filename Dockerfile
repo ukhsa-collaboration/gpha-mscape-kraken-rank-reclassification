@@ -1,7 +1,11 @@
-FROM python:3.12
+FROM condaforge/miniforge3
+
+RUN conda config --add channels bioconda && \
+    conda config --add channels conda-forge && \
+    conda install python>=3.14.10 taxonkit
 
 ADD . /app
 WORKDIR /app
 RUN pip install .
 
-CMD ["qc_sample"]
+CMD ["classify run-reclassification"]
