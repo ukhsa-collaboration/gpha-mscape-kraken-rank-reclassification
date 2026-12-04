@@ -1,5 +1,10 @@
 # GPHA mSCAPE Kraken Rank Reclassification
 
+## v1.0.3 - Update Docker container
+### Changed
+- Updated Dockerfile to use miniforge3 container as base image
+- Updated Dockerfile to include conda commands to install taxonkit and python 3.14
+
 ## 30.11.2026 - Kraken reclassification - v1.0.2
 Updating code to be compatible with onyx and orange box requirements. Also
 some general chores and tidying such as ruff fixes and bumping python versions.
