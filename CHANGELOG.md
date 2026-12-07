@@ -1,5 +1,12 @@
 # GPHA mSCAPE Kraken Rank Reclassification
 
+## v1.0.4 - Add error handling for empty taxon dataframes
+### Fixed
+- Add if/else logic to create_json() so a json with a null entry is still written
+  to file when no species or genera are present for the taxonomic group of
+  interest. This fixes an issue encountered where the code would error out when
+  taxa dataframes were empty.
+
 ## v1.0.3 - Update Docker container
 ### Changed
 - Updated Dockerfile to use miniforge3 container as base image
