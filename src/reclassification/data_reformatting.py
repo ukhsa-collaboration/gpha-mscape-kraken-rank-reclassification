@@ -46,13 +46,30 @@ def check_presence(df: pd.DataFrame):
 
 
 def create_json(sample_id: str, rank: str, df_genus: pd.DataFrame, df_species: pd.DataFrame, out_dir: str):
+    # Check presence
+    genus_presence = check_presence(df_genus)
+    species_presence = check_presence(df_species)
+    # Handle empty dataframes
+    if genus_presence:
+        genus_list = ", ".join(df_genus["name"].str.strip())
+        genus_taxids = ", ".join(df_genus["taxid"].astype(str))
+    else:
+        genus_list = "No genera present for selected taxa"
+        genus_taxids = "No genera present for selected taxa"
+    if species_presence:
+        species_list = ", ".join(df_species["name"].str.strip())
+        species_taxids = ", ".join(df_species["taxid"].astype(str))
+    else:
+        species_list = "No species present for selected taxa"
+        species_taxids = "No species present for selected taxa"
+    # Make json output
     json_setup = {
-        f"{rank.lower()}_presence_genus": check_presence(df_genus),
-        f"{rank.lower()}_presence_species": check_presence(df_species),
-        "genus": ", ".join(df_genus["name"].str.strip()),
-        "genus_taxids": ", ".join(df_genus["taxid"].astype(str)),
-        "species": ", ".join(df_species["name"].str.strip()),
-        "species_taxids": ", ".join(df_species["taxid"].astype(str)),
+        f"{rank.lower()}_presence_genus": genus_presence,
+        f"{rank.lower()}_presence_species": species_presence,
+        "genus": genus_list,
+        "genus_taxids": genus_taxids,
+        "species": species_list,
+        "species_taxids": species_taxids,
     }
     outfile = Path(f"{out_dir}/{sample_id}_data.json")
     outfile.write_text(json.dumps(json_setup), encoding="utf-8")
