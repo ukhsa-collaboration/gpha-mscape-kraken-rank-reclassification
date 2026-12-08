@@ -1,5 +1,11 @@
 # GPHA mSCAPE Kraken Rank Reclassification
 
+## v1.0.5 - Remove capitalistion from taxonomic group
+### Changed
+- Removed capitalisation from normalise_choice() function in cli.py. This ensures
+  references to taxonomic group within files and in file names is consistent and
+  always the lower case version.
+
 ## v1.0.4 - Add error handling for empty taxon dataframes
 ### Fixed
 - Add if/else logic to create_json() so a json with a null entry is still written
