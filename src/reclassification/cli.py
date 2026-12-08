@@ -17,7 +17,7 @@ app = typer.Typer(name="Kraken2 reclassification", help="Kraken2 output creation
 
 
 def normalize_choice(value: str) -> str:
-    return value.strip().lower().capitalize()
+    return value.strip().lower()
 
 
 class Server(StrEnum):
