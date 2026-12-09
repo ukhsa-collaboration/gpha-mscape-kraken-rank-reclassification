@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 import pandas as pd
+from taxaplease import TaxaPlease
 
 __version__ = "1.0.1"
 
@@ -308,6 +309,30 @@ def make_reclassification_methods_dict(methods_info: str) -> dict:
         exitcode = 1
 
     return methods_dict, exitcode
+
+
+def make_versions_dict(methods_info: str, taxaplease: type[TaxaPlease]) -> dict:
+    """Create dict of versions of software used in kraken reclassification.
+    Arguments:
+        methods_info -- Comma separated string of methods info in format:
+            'kraken_version,kraken_confidence,
+             kraken_db,ncbi_taxonomy_files,taxaplease_db'
+        taxaplease -- taxaplease instance
+    Returns:
+        versions_dict -- Dict containing version information for relevant
+            tools.
+    """
+    kraken_version = methods_info.split(",")[0]
+    tp_version = taxaplease.get_current_taxonomy_url_from_database().split("/")[-1]
+    taxonkit_version = subprocess.run(["taxonkit", "version"], stdout=subprocess.PIPE).stdout.decode("utf-8").split()[1]
+
+    versions_dict = {
+        "kraken2_version": kraken_version,
+        "taxaplease_database": tp_version,
+        "taxonkit_version": taxonkit_version,
+    }
+
+    return versions_dict
 
 
 def create_analysis_fields(
