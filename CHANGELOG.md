@@ -1,5 +1,18 @@
 # GPHA mSCAPE Kraken Rank Reclassification
 
+## v1.0.6 - Add versions to analysis json
+### Changed
+- Moved kraken version from methods dict into versions dict
+- Renamed kraken_settings to pipeline_settings in
+  methods.
+- Split methods into two sub-dictionaries, one for kraken
+  settings, one for the reclassification tool.
+
+### Added
+- Added function to create versions dict for tools used in the
+  reclassification pipeline.
+- Added versions to onyx analysis json creation.
+
 ## v1.0.5 - Remove capitalistion from taxonomic group
 ### Changed
 - Removed capitalisation from normalise_choice() function in cli.py. This ensures
