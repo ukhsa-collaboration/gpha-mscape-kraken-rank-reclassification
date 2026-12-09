@@ -322,7 +322,7 @@ def make_versions_dict(methods_info: str, taxaplease: type[TaxaPlease]) -> dict:
         versions_dict -- Dict containing version information for relevant
             tools.
     """
-    kraken_version = methods_info.split(",")[0].replace("\\n", "").split(" ")[-1]
+    kraken_version = methods_info.split(",")[0].replace("\n", "").replace("\\n", "").split(" ")[-1]
     tp_version = taxaplease.get_current_taxonomy_url_from_database().split("/")[-1]
     taxonkit_version = subprocess.run(["taxonkit", "version"], stdout=subprocess.PIPE).stdout.decode("utf-8").split()[1]
 
