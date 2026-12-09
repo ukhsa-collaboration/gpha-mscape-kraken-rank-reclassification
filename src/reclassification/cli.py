@@ -10,6 +10,7 @@ from reclassification.data_reformatting import (
     create_aggregate,
     create_onyx_json,
     make_reclassification_methods_dict,
+    make_versions_dict,
     run_detection,
 )
 
@@ -105,10 +106,13 @@ def run_reclassification(
         out_dir=out_dir,
     )
 
+    versions_dict = make_versions_dict(methods_info, taxaPlease)
+
     analysis_fields_dict, exitcode = create_onyx_json(
         climb_id=sample_id,
         microbe=microbe,
         methods=methods_dict,
+        versions=versions_dict,
         report=report,
         results=results,
         results_json=scylla_json,
