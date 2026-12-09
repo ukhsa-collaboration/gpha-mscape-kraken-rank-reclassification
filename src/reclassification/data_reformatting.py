@@ -338,7 +338,8 @@ def make_versions_dict(methods_info: str, taxaplease: type[TaxaPlease]) -> dict:
 def create_analysis_fields(
     record_id: str,
     microbe: str,
-    kraken_methods: dict,
+    methods_dict: dict,
+    versions_dict: dict,
     results: dict,  # Optional, needs to be a dictionary
     server: str,
     headline_result: str,  # Required
@@ -366,13 +367,14 @@ def create_analysis_fields(
     )
     onyx_analysis.add_package_metadata(package_name="detect_rank")
 
-    methods_fail = onyx_analysis.add_methods(methods_dict={"kraken_settings": kraken_methods})
+    methods_fail = onyx_analysis.add_methods(methods_dict={"pipeline_settings": methods_dict})
+    versions_fail = onyx_analysis.add_versions_to_methods(versions_dict)
     results_fail = onyx_analysis.add_results(top_result=headline_result, results_dict=results)
     onyx_analysis.add_server_records(sample_id=record_id, server_name=server)
     onyx_analysis.outputs = "No s3 outputs"  # ty:ignore[invalid-assignment]
     required_field_fail, attribute_fail = onyx_analysis.check_analysis_object(publish_analysis=False)
 
-    if any([methods_fail, results_fail, required_field_fail, attribute_fail]):
+    if any([methods_fail, versions_fail, results_fail, required_field_fail, attribute_fail]):
         logging.error("Incorrect attribute in analysis object, check logs for details")
         exitcode = 1
     else:
@@ -384,7 +386,8 @@ def create_analysis_fields(
 def create_onyx_json(
     climb_id: str,
     microbe: str,
-    methods: str,
+    methods: dict,
+    versions: dict,
     report: str,
     results: str,
     results_json: str,
@@ -401,7 +404,8 @@ def create_onyx_json(
     analysis_fields_dict, exitcode = create_analysis_fields(
         record_id=climb_id,
         microbe=microbe,
-        kraken_methods=methods,
+        methods_dict=methods,
+        versions_dict=versions,
         results=results_json,  # Optional, needs to be a dictionary
         server=server,
         headline_result=results_json_summary,  # Required
