@@ -284,20 +284,23 @@ def make_reclassification_methods_dict(methods_info: str) -> dict:
     """Create dict of reclassification methods info from input
     methods_info string.
     Arguments:
-        methods_info -- Comma separated string of methods info
-                        in format 'kraken_db', 'kraken_params',
-                        'kraken_version'
+        methods_info -- Comma separated string of methods info in format:
+            'kraken_version,kraken_confidence,
+             kraken_db,ncbi_taxonomy_files,taxaplease_db'
     Returns:
         methods_dict -- Dictionary containing methods information
     """
     methods_list = methods_info.split(",")
     if len(methods_list) == 5:
         methods_dict = {
-            "kraken_version": methods_list[0],
-            "kraken_confidence": methods_list[1],
-            "kraken_database": methods_list[2],
-            "ncbi_taxonomy_files": methods_list[3],
-            "taxaplease_database": methods_list[4],
+            "kraken2_settings": {
+                "kraken2_confidence": methods_list[1],
+                "kraken2_database": methods_list[2],
+            },
+            "reclassification_settings": {
+                "ncbi_taxonomy_files": methods_list[3],
+                "taxaplease_database": methods_list[4],
+            },
         }
         exitcode = 0
     else:
