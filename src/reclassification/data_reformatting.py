@@ -389,7 +389,6 @@ def create_onyx_json(
     methods: dict,
     versions: dict,
     report: str,
-    results: str,
     results_json: str,
     results_json_summary: str,
     server: str,
