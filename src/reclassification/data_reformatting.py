@@ -399,13 +399,21 @@ def create_onyx_json(
         results_json = json.load(json_file)
     with Path(results_json_summary).open() as json_file:
         results_json_summary = json.load(json_file)
-
+    # Extract species and genus keys from summary dict
+    result_metrics = {
+        "summary_statistics": {},
+        "full_results": results_json,
+    }
+    keys_to_extract = ["genus", "genus_taxids", "species", "species_taxids"]
+    for key in keys_to_extract:
+        result_metrics["summary_statistics"][key] = results_json_summary.pop(key)
+    # Create analysis fields dict
     analysis_fields_dict, exitcode = create_analysis_fields(
         record_id=climb_id,
         microbe=microbe,
         methods_dict=methods,
         versions_dict=versions,
-        results=results_json,  # Optional, needs to be a dictionary
+        results=result_metrics,  # Optional, needs to be a dictionary
         server=server,
         headline_result=results_json_summary,  # Required
         result_folder="",
