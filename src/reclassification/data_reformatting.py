@@ -365,7 +365,7 @@ def create_analysis_fields(
         analysis_name=f"{microbe}-kraken-reclassification",
         analysis_description=f"Kraken rerun with database designed for better representation of {microbe}",
     )
-    onyx_analysis.add_package_metadata(package_name="detect_rank")
+    onyx_analysis.add_package_metadata(package_name="kraken_reclassification")
 
     methods_fail = onyx_analysis.add_methods(methods_dict={"pipeline_settings": methods_dict})
     versions_fail = onyx_analysis.add_versions_to_methods(versions_dict)
