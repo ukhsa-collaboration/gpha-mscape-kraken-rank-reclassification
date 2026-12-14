@@ -362,7 +362,7 @@ def create_analysis_fields(
 
     onyx_analysis = oa.OnyxAnalysis()
     onyx_analysis.add_analysis_details(
-        analysis_name=f"gpha-mscape-orangebox-{microbe}-reclassification",
+        analysis_name=f"{microbe}-kraken-reclassification",
         analysis_description=f"Kraken rerun with database designed for better representation of {microbe}",
     )
     onyx_analysis.add_package_metadata(package_name="detect_rank")
