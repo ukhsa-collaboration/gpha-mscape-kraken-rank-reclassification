@@ -1,11 +1,19 @@
 # GPHA mSCAPE Kraken Rank Reclassification
 
+## v1.0.8 - Update package name and other minor amends
+### Changed
+- Rename package in pyproject.toml from "detect_rank" to "kraken_reclassification"
+- Convert headline result from dict to string in create_onyx_json()
+- Shorten analysis_name submitted to onyx in create_analysis_fields()
+- Fixed json type hints and arg names in create_onyx_json()
+
+
 ## v1.0.7 - Fix onyx error caused by result field being greater than 200 characters in length
-## Changed
+### Changed
 - Move species and genus summary dict from result to result_metrics dict as a summary_statistics sub-dict in create_onyx_json()
 - Move scylla style results to sub-dict in result_metrics dict
 
-## Removed
+### Removed
 - Remove unused results argument from CLI and create_onyx_json function
 
 
