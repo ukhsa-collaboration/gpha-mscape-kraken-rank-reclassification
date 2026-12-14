@@ -113,8 +113,8 @@ def run_reclassification(
         methods=methods_dict,
         versions=versions_dict,
         report=report,
-        results_json=scylla_json,
-        results_json_summary=detection_json,
+        results_json_path=scylla_json,
+        results_json_summary_path=detection_json,
         server=server,
         out_dir=out_dir,
     )

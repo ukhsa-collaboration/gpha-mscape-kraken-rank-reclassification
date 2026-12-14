@@ -389,15 +389,15 @@ def create_onyx_json(
     methods: dict,
     versions: dict,
     report: str,
-    results_json: str,
-    results_json_summary: str,
+    results_json_path: Path,
+    results_json_summary_path: Path,
     server: str,
     out_dir: str,
 ):
     # Convert JSON String to Python dict
-    with Path(results_json).open() as json_file:
+    with Path(results_json_path).open() as json_file:
         results_json = json.load(json_file)
-    with Path(results_json_summary).open() as json_file:
+    with Path(results_json_summary_path).open() as json_file:
         results_json_summary = json.load(json_file)
     # Extract species and genus keys from summary dict
     result_metrics = {
