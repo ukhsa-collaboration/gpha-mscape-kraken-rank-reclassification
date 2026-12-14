@@ -407,6 +407,12 @@ def create_onyx_json(
     keys_to_extract = ["genus", "genus_taxids", "species", "species_taxids"]
     for key in keys_to_extract:
         result_metrics["summary_statistics"][key] = results_json_summary.pop(key)
+    # Convert headline result to str
+    presence_genus = results_json_summary[f"{microbe}_presence_genus"]
+    presence_species = results_json_summary[f"{microbe}_presence_species"]
+    results_summary = (
+        f"Detected {microbe} at genus level: {presence_genus}; Detected {microbe} at species level: {presence_species}"
+    )
     # Create analysis fields dict
     analysis_fields_dict, exitcode = create_analysis_fields(
         record_id=climb_id,
@@ -415,7 +421,7 @@ def create_onyx_json(
         versions_dict=versions,
         results=result_metrics,  # Optional, needs to be a dictionary
         server=server,
-        headline_result=results_json_summary,  # Required
+        headline_result=results_summary,  # Required
         result_folder="",
     )
     return analysis_fields_dict, exitcode
