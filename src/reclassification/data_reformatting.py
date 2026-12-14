@@ -362,10 +362,10 @@ def create_analysis_fields(
 
     onyx_analysis = oa.OnyxAnalysis()
     onyx_analysis.add_analysis_details(
-        analysis_name=f"gpha-mscape-orangebox-{microbe}-reclassification",
+        analysis_name=f"{microbe}-kraken-reclassification",
         analysis_description=f"Kraken rerun with database designed for better representation of {microbe}",
     )
-    onyx_analysis.add_package_metadata(package_name="detect_rank")
+    onyx_analysis.add_package_metadata(package_name="kraken_reclassification")
 
     methods_fail = onyx_analysis.add_methods(methods_dict={"pipeline_settings": methods_dict})
     versions_fail = onyx_analysis.add_versions_to_methods(versions_dict)
@@ -389,26 +389,39 @@ def create_onyx_json(
     methods: dict,
     versions: dict,
     report: str,
-    results: str,
-    results_json: str,
-    results_json_summary: str,
+    results_json_path: Path,
+    results_json_summary_path: Path,
     server: str,
     out_dir: str,
 ):
     # Convert JSON String to Python dict
-    with Path(results_json).open() as json_file:
+    with Path(results_json_path).open() as json_file:
         results_json = json.load(json_file)
-    with Path(results_json_summary).open() as json_file:
+    with Path(results_json_summary_path).open() as json_file:
         results_json_summary = json.load(json_file)
-
+    # Extract species and genus keys from summary dict
+    result_metrics = {
+        "summary_statistics": {},
+        "full_results": results_json,
+    }
+    keys_to_extract = ["genus", "genus_taxids", "species", "species_taxids"]
+    for key in keys_to_extract:
+        result_metrics["summary_statistics"][key] = results_json_summary.pop(key)
+    # Convert headline result to str
+    presence_genus = results_json_summary[f"{microbe}_presence_genus"]
+    presence_species = results_json_summary[f"{microbe}_presence_species"]
+    results_summary = (
+        f"Detected {microbe} at genus level: {presence_genus}; Detected {microbe} at species level: {presence_species}"
+    )
+    # Create analysis fields dict
     analysis_fields_dict, exitcode = create_analysis_fields(
         record_id=climb_id,
         microbe=microbe,
         methods_dict=methods,
         versions_dict=versions,
-        results=results_json,  # Optional, needs to be a dictionary
+        results=result_metrics,  # Optional, needs to be a dictionary
         server=server,
-        headline_result=results_json_summary,  # Required
+        headline_result=results_summary,  # Required
         result_folder="",
     )
     return analysis_fields_dict, exitcode

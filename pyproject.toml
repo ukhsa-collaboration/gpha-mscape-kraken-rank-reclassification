@@ -1,5 +1,5 @@
 [project]
-name = "detect_rank"
+name = "kraken_reclassification"
 dynamic = ["version"]  # Change the version in __init__.py in the package directory.
 description = "mSCAPE, Kraken2 classification for x rank with ONYX integration"
 authors = [{name = "Mike Brown", email = "michael.d.brown@ukhsa.gov.uk"}]

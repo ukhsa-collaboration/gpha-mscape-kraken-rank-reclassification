@@ -1,5 +1,14 @@
 # GPHA mSCAPE Kraken Rank Reclassification
 
+## v1.0.7 - Fix onyx error caused by result field being greater than 200 characters in length
+## Changed
+- Move species and genus summary dict from result to result_metrics dict as a summary_statistics sub-dict in create_onyx_json()
+- Move scylla style results to sub-dict in result_metrics dict
+
+## Removed
+- Remove unused results argument from CLI and create_onyx_json function
+
+
 ## v1.0.6 - Add versions to analysis json
 ### Changed
 - Moved kraken version from methods dict into versions dict
