@@ -368,7 +368,17 @@ def create_analysis_fields(
     onyx_analysis.add_package_metadata(package_name="kraken_reclassification")
 
     methods_fail = onyx_analysis.add_methods(methods_dict={"pipeline_settings": methods_dict})
-    versions_fail = onyx_analysis.add_versions_to_methods(versions_dict)
+    _, onyx_versions, query_exitcode = oa.get_data_and_versions_from_onyx(
+        sample_id=record_id, server=server, fields=["climb_id"]
+    )
+    if query_exitcode == 0:
+        versions_fail = onyx_analysis.add_versions_to_methods(
+            tool_versions=versions_dict,
+            onyx_versions=onyx_versions,
+        )
+    else:
+        versions_fail = False
+
     results_fail = onyx_analysis.add_results(top_result=headline_result, results_dict=results)
     onyx_analysis.add_server_records(sample_id=record_id, server_name=server)
     onyx_analysis.outputs = "No s3 outputs"  # ty:ignore[invalid-assignment]
