@@ -1,5 +1,9 @@
 # GPHA mSCAPE Kraken Rank Reclassification
 
+## v1.0.9 - Add onyx versions to analysis json
+### Added
+- Onyx versions to analysis json in create_analysis_fields
+
 ## v1.0.8 - Update package name and other minor amends
 ### Changed
 - Rename package in pyproject.toml from "detect_rank" to "kraken_reclassification"
