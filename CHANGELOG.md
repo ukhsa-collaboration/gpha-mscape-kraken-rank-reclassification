@@ -1,5 +1,10 @@
 # GPHA mSCAPE Kraken Rank Reclassification
 
+## v1.0.10 - Fix checking of version information retrieval from onyx
+### Fixed
+- Version fail check changed so if there is an error retrieving version info
+  from onyx, this is correctly handled and an error raised.
+
 ## v1.0.9 - Add onyx versions to analysis json
 ### Added
 - Onyx versions to analysis json in create_analysis_fields
