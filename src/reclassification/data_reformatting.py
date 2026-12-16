@@ -377,7 +377,7 @@ def create_analysis_fields(
             onyx_versions=onyx_versions,
         )
     else:
-        versions_fail = False
+        versions_fail = True
 
     results_fail = onyx_analysis.add_results(top_result=headline_result, results_dict=results)
     onyx_analysis.add_server_records(sample_id=record_id, server_name=server)
